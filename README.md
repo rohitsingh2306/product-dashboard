@@ -1,46 +1,227 @@
-# Getting Started with Create React App
+# Product Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive product dashboard built with React, Redux Toolkit, and TypeScript. This application demonstrates proficiency in building frontend applications with state management, API integration, and comprehensive testing.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Product Listing Page**: Displays products in a responsive grid layout
+- **Search & Filter**:
+  - Debounced search by product title
+  - Filter by category
+  - Sort by price (ascending/descending)
+- **Product Detail Page**: Shows complete product information with favorite functionality
+- **Favorites Page**: View and manage favorited products
+- **Responsive Design**: Mobile-first, accessible UI
+- **Comprehensive Testing**: Unit and integration tests
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **React 19** - UI library with functional components and hooks
+- **Redux Toolkit** - State management with thunks and selectors
+- **TypeScript** - Type-safe development
+- **React Router** - Client-side routing
+- **Jest & React Testing Library** - Unit and integration testing
+- **CSS3** - Custom styling with responsive design
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## API
 
-### `npm test`
+This application uses the [Fake Store API](https://fakestoreapi.com) to fetch product data.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (v14 or higher)
+- npm or yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
 
-### `npm run eject`
+```bash
+git clone <repository-url>
+cd product-dashboard
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+2. Install dependencies:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+3. Start the development server:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+The application will open at [http://localhost:3000](http://localhost:3000)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Available Scripts
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner in interactive watch mode
+- `npm run build` - Builds the app for production to the `build` folder
+- `npm run eject` - Ejects from Create React App (one-way operation)
+
+## Project Structure
+
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ProductCard/     # Product card component
+│   ├── SearchBar/       # Search input with debouncing
+│   ├── FilterBar/       # Category and sort filters
+│   ├── Navigation/      # Main navigation bar
+│   ├── Loading/         # Loading spinner
+│   └── Error/           # Error display component
+├── pages/               # Page components
+│   ├── ProductListing/  # Main product listing page
+│   ├── ProductDetail/   # Individual product detail page
+│   └── Favorites/       # Favorites page
+├── store/               # Redux store configuration
+│   ├── slices/          # Redux slices (products, filters, favorites)
+│   ├── selectors.ts     # Memoized selectors
+│   ├── hooks.ts         # Typed Redux hooks
+│   └── store.ts         # Store configuration
+├── services/            # API service layer
+│   └── api.ts           # Fake Store API integration
+└── types/               # TypeScript type definitions
+    └── product.ts       # Product and filter types
+```
+
+## State Management
+
+The application uses Redux Toolkit for state management with three main slices:
+
+1. **Products Slice**: Manages product data, loading states, and API calls
+2. **Filters Slice**: Handles search query, category filter, and sort options
+3. **Favorites Slice**: Manages favorited products
+
+### Redux Thunks
+
+- `loadProducts()` - Fetches all products from the API
+- `loadProductById(id)` - Fetches a single product by ID
+- `loadCategories()` - Fetches available product categories
+
+### Selectors
+
+- `selectFilteredProducts` - Memoized selector that filters and sorts products based on current filter state
+- `selectIsFavorite(productId)` - Checks if a product is in favorites
+
+## Testing
+
+The project includes comprehensive test coverage:
+
+### Unit Tests
+
+- Redux slice tests (`productsSlice.test.ts`, `filtersSlice.test.ts`, `favoritesSlice.test.ts`)
+- Selector tests (`selectors.test.ts`)
+- Component tests (`ProductCard.test.tsx`, `SearchBar.test.tsx`)
+
+### Integration Tests
+
+- Product listing integration tests (`ProductListing.integration.test.tsx`)
+- Favorites page tests (`Favorites.test.tsx`)
+
+Run tests with:
+
+```bash
+npm test
+```
+
+## Features in Detail
+
+### Search Functionality
+
+- Debounced search input (300ms delay)
+- Searches product titles in real-time
+- Case-insensitive matching
+
+### Filtering
+
+- Filter by category (dropdown selection)
+- Sort by price (ascending/descending)
+- Filters can be combined
+
+### Favorites
+
+- Add products to favorites from listing or detail page
+- Remove products from favorites
+- Persistent favorites stored in Redux state
+- Visual indicators for favorited items
+
+## Responsive Design
+
+The application is fully responsive with breakpoints for:
+
+- Mobile devices (< 480px)
+- Tablets (480px - 768px)
+- Desktop (> 768px)
+
+## Accessibility
+
+- Semantic HTML elements
+- ARIA labels for interactive elements
+- Keyboard navigation support
+- Focus indicators
+- Screen reader friendly
+
+## Deployment
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+This creates an optimized production build in the `build` folder.
+
+### Deploy to Vercel
+
+1. Install Vercel CLI:
+
+```bash
+npm i -g vercel
+```
+
+2. Deploy:
+
+```bash
+vercel
+```
+
+### Deploy to Netlify
+
+1. Build the project:
+
+```bash
+npm run build
+```
+
+2. Drag and drop the `build` folder to [Netlify Drop](https://app.netlify.com/drop)
+
+Or use Netlify CLI:
+
+```bash
+npm i -g netlify-cli
+netlify deploy --prod --dir=build
+```
+
+## Future Enhancements
+
+- [ ] Add pagination for product listing
+- [ ] Implement user authentication
+- [ ] Add product reviews and ratings
+- [ ] Shopping cart functionality
+- [ ] Dark mode theme
+- [ ] Local storage persistence for favorites
+- [ ] Product comparison feature
+
+## License
+
+This project is created for educational purposes.
+
+## Author
+
+Product Dashboard - React & Redux Toolkit Assignment
